@@ -1,0 +1,369 @@
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linha Gold | Mundial Esquadrias</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: auto;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9f9f9;
+      color: #000000;
+    }
+
+    header {
+      background-color: white;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-voltar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: #ffffff;
+      border-radius: 50px;
+      color: #000000;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-voltar:hover {
+      background: #000000;
+      color: #ffffff;
+      transform: translateX(-4px);
+    }
+
+    main {
+      padding: 5px 15px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .produto {
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: row;
+      gap: 20px;
+      /* removido o height fixo */
+    }
+
+    .produto-conteudo {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .imagem-retangulo {
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      /* antes era fixo */
+      max-height: 500px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+    }
+
+    .imagem-retangulo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .imagem-retangulo:hover img {
+      transform: scale(1.02);
+    }
+
+    .especificacoes {
+      max-width: 600px;
+      text-align: left;
+    }
+
+    .especificacoes h2 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .especificacoes ul {
+      list-style-type: disc;
+      padding-left: 20px;
+      font-size: 18px;
+    }
+
+    .orcamento-button {
+      background: linear-gradient(135deg, #FF8C00, #FF4F00);
+      color: white;
+      font-size: 18px;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      text-align: center;
+      display: inline-block;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .orcamento-button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .orcamento-button:focus {
+      outline: none;
+    }
+
+    #modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    #modal-img {
+      max-width: 90%;
+      max-height: 80vh;
+      border-radius: 10px;
+    }
+
+    .modal-controls {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+    }
+
+    .modal-controls button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 48px;
+      cursor: pointer;
+      padding: 0 20px;
+    }
+
+    .fechar-modal {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: white;
+      font-size: 36px;
+      cursor: pointer;
+    }
+
+    /* ================= MOBILE (até 767px) ================= */
+    @media (max-width: 767px) {
+      .produto {
+        flex-direction: row;
+        margin-bottom: 0;
+        padding-bottom: 20px;
+      }
+
+      .produto-conteudo {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 12px;
+      }
+
+      .imagem-retangulo {
+        width: 40%;
+        max-height: 200px;
+      }
+
+      .especificacoes {
+        width: 60%;
+        text-align: left;
+      }
+
+      .especificacoes h2 {
+        font-size: 16px;
+        margin-bottom: 6px;
+      }
+
+      .especificacoes ul {
+        font-size: 14px;
+        line-height: 1.4;
+        padding-left: 18px;
+      }
+
+      .orcamento-button {
+        font-size: 14px;
+        padding: 10px 20px;
+        margin-top: 8px;
+      }
+    }
+
+    /* ================= TABLET (768px até 1023px) ================= */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .produto-conteudo {
+        flex-direction: row;
+        gap: 20px;
+        align-items: flex-start;
+      }
+
+      .imagem-retangulo {
+        width: 45%;
+        max-height: 350px;
+      }
+
+      .especificacoes {
+        width: 50%;
+      }
+
+      .especificacoes h2 {
+        font-size: 20px;
+      }
+
+      .especificacoes ul {
+        font-size: 16px;
+      }
+    }
+
+    /* ================= DESKTOP (1024px+) ================= */
+    @media (min-width: 1024px) {
+      .produto-conteudo {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .imagem-retangulo {
+        width: 45%;
+        height: auto;
+        max-height: 600px;
+      }
+
+      .especificacoes {
+        width: 45%;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="javascript:history.back()" class="btn-voltar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      Voltar
+    </a>
+    <div id="menuOverlay"></div>
+    <button id="menuToggle" aria-label="Abrir menu"
+      style="background:none; border:none; cursor:pointer;    display:none;">
+      <img src="https://img.icons8.com/ios-filled/50/000000/menu--v1.png" alt="menu"
+        style="width:30px;   height:30px;" />
+    </button>
+  </header>
+
+  <main>
+    <h1>Portas em ACM</h1>
+    <div class="produto">
+      <div class="imagem-retangulo" onclick="abrirModal(0)">
+        <img src="https://i.ibb.co/wrCnjg0N/Porta-ACM1.png?text=Porta+1" alt="Porta em ACM" />
+      </div>
+      <div class="especificacoes">
+        <h2>Porta de ACM</h2>
+        <ul>
+          <li>Material: Painel de ACM (Alumínio Composto)</li>
+          <li>Acabamento: Estrutura em alumínio reforçado</li>
+          <li>Medidas: 210cm x 90cm</li>
+          <li>Cor: Preto fosco</li>
+          <li>Não possui vidro</li>
+        </ul>
+        <a href="https://wa.me/5534996885000?text=Gostaria de fazer um orçamento para uma porta de ACM" target="_blank">
+          <button class="orcamento-button">Fazer Orçamento</button>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <div id="modal">
+    <span class="fechar-modal" onclick="fecharModal()">&times;</span>
+    <img id="modal-img" src="" alt="Imagem ampliada">
+    <div class="modal-controls">
+      <button onclick="mudarImagem(-1)">&#10094;</button>
+      <button onclick="mudarImagem(1)">&#10095;</button>
+    </div>
+  </div>
+
+  <script>
+
+    const menuToggle = document.getElementById('menuToggle');
+    const menuNav = document.getElementById('menuNav');
+
+    menuToggle.addEventListener('click', () => {
+      menuNav.classList.toggle('show');
+    });
+
+    document.querySelectorAll('#menuNav a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (menuNav.classList.contains('show')) {
+          menuNav.classList.remove('show');
+        }
+      });
+    });
+
+    const imagens = [
+      "https://i.ibb.co/wrCnjg0N/Porta-ACM1.png"
+    ];
+
+    let imagemAtual = 0;
+
+    function abrirModal(index) {
+      imagemAtual = index;
+      document.getElementById("modal-img").src = imagens[imagemAtual];
+      document.getElementById("modal").style.display = "flex";
+    }
+
+    function fecharModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+
+    function mudarImagem(direcao) {
+      imagemAtual += direcao;
+      if (imagemAtual < 0) imagemAtual = imagens.length - 1;
+      if (imagemAtual >= imagens.length) imagemAtual = 0;
+      document.getElementById("modal-img").src = imagens[imagemAtual];
+    }
+
+  </script>
+
+</body>
+
+</html>
